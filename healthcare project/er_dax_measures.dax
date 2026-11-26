@@ -1,0 +1,19 @@
+Total Patients = COUNTROWS(er_cleaned)
+
+Average Wait Time = ROUND(AVERAGE(er_cleaned[wait_time]), 2)
+
+Admitted Patients =
+    CALCULATE(COUNTROWS(er_cleaned), er_cleaned[admitted] = TRUE())
+
+Admission Rate =
+    DIVIDE([Admitted Patients], [Total Patients], 0)
+
+Average Satisfaction = ROUND(AVERAGE(er_cleaned[satisfaction]), 2)
+
+Long Wait Patients =
+    CALCULATE(COUNTROWS(er_cleaned), er_cleaned[wait_time] > 45)
+
+Long Wait % = DIVIDE([Long Wait Patients], [Total Patients], 0)
+
+-- Calculated column for sorting weekdays
+Weekday No = WEEKDAY(er_cleaned[admission_date], 2)
